@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/x-icon">
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-title" content="Simple Timer">
+    <title>Simple Timer</title>
+    <link rel="stylesheet" href="cube.css">
+</head>
+<body>
+    <div class="title" id="scramble-text">Generating Scramble...</div>
+    <div class="canvas" id="canvas">
+        <div id="rubiksCubeContainer"></div>
+    </div>
+    <div id="final-time"></div>
+    <div id="timer-container">
+        <div id="timer-display">0.00</div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-modal" class="modal">
+        <div class="modal-content">
+            <h2>Simple Timer</h2>
+            <div class="tutorial-text">
+                <ul>
+                    <li><strong>Start Timer:</strong> Hold Space bar or long-press the cube until screen changes, then release to start</li>
+                    <li><strong>Stop Timer:</strong> Press Space bar or tap anywhere on the timer screen, new scramble will generate</li>
+                    <li><strong>New Scramble:</strong> Swipe right or press Right Arrow (→)</li>
+                    <li><strong>Previous Scramble:</strong> Swipe left or press Left Arrow (←)</li>
+                </ul>
+            </div>
+            <button id="tutorial-close-btn" onclick="toggleTutorial()">Got it!</button>
+        </div>
+    </div>
+
+<script src="min2phase.js"></script>
+<script src="simpleTimer.js"></script>
+</body>
+</html>

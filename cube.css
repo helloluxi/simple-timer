@@ -1,0 +1,233 @@
+:root {
+    --bg-primary: #2c2c2c;
+    --bg-secondary: #333;
+    --text-primary: #E0E0E0;
+    --accent-primary: #4CAF50;
+    --white: #fff;
+}
+
+* {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.title {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.5em;
+    padding: 0 20px;
+    word-wrap: break-word;
+}
+
+.canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+#rubiksCubeContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cube-2d {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+}
+
+.cube-face {
+    display: grid;
+    grid-template-columns: repeat(3, 30px);
+    grid-template-rows: repeat(3, 30px);
+    gap: 2px;
+    background-color: #000;
+    padding: 2px;
+}
+
+.sticker {
+    border: 1px solid #222;
+}
+
+#timer-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-primary);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+#timer-display {
+    font-size: 8em;
+    font-weight: bold;
+    color: var(--text-primary);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#final-time {
+    text-align: center;
+    font-size: 2.5em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 1.5em;
+    font-weight: bold;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.2em;
+        margin-top: 20px;
+    }
+    
+    .cube-2d {
+        grid-template-columns: repeat(4, 70px);
+        grid-template-rows: repeat(3, 70px);
+        gap: 3px;
+    }
+    
+    .cube-face {
+        grid-template-columns: repeat(3, 21px);
+        grid-template-rows: repeat(3, 21px);
+        gap: 1px;
+    }
+    
+    #timer-display {
+        font-size: 5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1em;
+        margin-top: 15px;
+    }
+    
+    .cube-2d {
+        grid-template-columns: repeat(4, 50px);
+        grid-template-rows: repeat(3, 50px);
+        gap: 2px;
+    }
+    
+    .cube-face {
+        grid-template-columns: repeat(3, 15px);
+        grid-template-rows: repeat(3, 15px);
+        gap: 1px;
+        padding: 1px;
+    }
+    
+    #timer-display {
+        font-size: 3.5em;
+    }
+}
+
+/* Tutorial Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--bg-secondary);
+    margin: 10% auto;
+    padding: 30px;
+    border: 2px solid #444;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h2 {
+    color: var(--accent-primary);
+    margin-top: 0;
+    text-align: center;
+}
+
+.tutorial-text {
+    color: var(--text-primary);
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.tutorial-text ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.tutorial-text li {
+    margin: 15px 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+.tutorial-text li:before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+}
+
+.tutorial-text code {
+    background-color: var(--bg-primary);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #ffaa00;
+}
+
+#tutorial-close-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 40px;
+    background-color: var(--accent-primary);
+    color: var(--white);
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#tutorial-close-btn:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+#tutorial-close-btn:active {
+    transform: scale(0.98);
+}
